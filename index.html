@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pack Math (@pack.math) — Viewer Dashboard</title>
+<style>
+  :root {
+    --blk: #000000;
+    --pet: #142E38;
+    --org: #D63F06;
+    --tau: #8C7F73;
+    --wht: #F4F2F2;
+    --line: rgba(244, 242, 242, 0.14);
+    --line-d: rgba(0, 0, 0, 0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--blk);
+    color: var(--wht);
+    font-family: 'Bahnschrift', 'Segoe UI', 'Liberation Sans', system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header {
+    background: var(--pet);
+    border-bottom: 4px solid var(--org);
+    padding: 36px 0 28px;
+  }
+  .hd { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; }
+  .wordmark { font-size: 46px; font-weight: 800; letter-spacing: -0.04em; line-height: 0.9; }
+  .wordmark .dot { display: inline-block; width: 11px; height: 11px; background: var(--org); border-radius: 50%; margin-left: 4px; }
+  .sub { margin-top: 10px; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--wht); opacity: 0.78; }
+  .status-line { font-size: 13px; color: var(--wht); opacity: 0.85; text-align: right; }
+  .status-line strong { color: var(--org); }
+  .ext-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 18px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .ext-links a { border-bottom: 2px solid transparent; padding-bottom: 2px; }
+  .ext-links a:hover { border-bottom-color: var(--org); color: var(--org); }
+
+  /* KPI Strip — flat full-bleed band, zero box soup */
+  .kpi-band { background: var(--wht); color: var(--blk); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .kpi { padding: 24px 20px; border-right: 1px solid var(--line-d); border-bottom: 1px solid var(--line-d); }
+  .kpi:last-child { border-right: none; }
+  .kpi-l { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tau); }
+  .kpi-v { font-size: 38px; font-weight: 800; letter-spacing: -0.03em; margin-top: 4px; color: var(--blk); line-height: 1; }
+  .kpi.accent .kpi-v { color: var(--org); }
+
+  section { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 14px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--org); margin-bottom: 18px; }
+
+  /* Platform summary strip */
+  .plat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; border: 1px solid var(--line); }
+  .plat { padding: 22px; background: #0a1418; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .plat-name { font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tau); }
+  .plat-views { font-size: 36px; font-weight: 800; margin-top: 6px; letter-spacing: -0.03em; }
+  .plat-meta { font-size: 13px; opacity: 0.8; margin-top: 8px; }
+
+  /* Bar chart */
+  .bars { display: flex; flex-direction: column; gap: 12px; }
+  .bar-row { display: grid; grid-template-columns: 260px 1fr 90px; gap: 14px; align-items: center; }
+  .bar-lbl { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--org); margin-right: 8px; }
+  .bar-track { height: 28px; background: rgba(244,242,242,0.08); position: relative; }
+  .bar-fill { height: 100%; background: var(--org); transition: width 0.35s ease; }
+  .bar-fill.alt { background: var(--pet); outline: 1px solid rgba(244,242,242,0.22); }
+  .bar-val { font-size: 15px; font-weight: 800; text-align: right; }
+
+  /* Tabs */
+  .tabs { display: flex; flex-wrap: wrap; gap: 0; margin-bottom: 18px; border-bottom: 2px solid var(--line); }
+  .tab {
+    background: none; border: none; color: var(--wht); opacity: 0.65;
+    padding: 10px 18px; font: inherit; font-size: 12px; font-weight: 800;
+    letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer;
+    border-bottom: 3px solid transparent; margin-bottom: -2px;
+  }
+  .tab.active { opacity: 1; color: var(--org); border-bottom-color: var(--org); }
+
+  /* Tables */
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th {
+    text-align: left; font-size: 11px; font-weight: 800; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--tau); padding: 12px 10px; border-bottom: 2px solid var(--org);
+    white-space: nowrap;
+  }
+  td { padding: 13px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .badge {
+    display: inline-block; padding: 3px 8px; font-size: 11px; font-weight: 800;
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .b-live { background: var(--org); color: var(--blk); }
+  .b-sched { background: var(--wht); color: var(--blk); }
+  .b-dry { background: var(--tau); color: var(--blk); }
+  .link-u { color: var(--org); font-weight: 700; }
+  .link-u:hover { text-decoration: underline; }
+
+  /* Learnings list */
+  .learn { list-style: none; display: grid; gap: 10px; }
+  .learn li { padding: 12px 16px; background: #0a1418; border-left: 4px solid var(--org); font-size: 14px; }
+
+  footer { padding: 32px 0 48px; font-size: 12px; color: var(--tau); }
+  footer a { color: var(--wht); text-decoration: underline; margin-right: 16px; }
+
+  @media (max-width: 700px) {
+    .status-line { text-align: left; }
+    .bar-row { grid-template-columns: 1fr 70px; }
+    .bar-lbl { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="hd">
+      <div>
+        <div class="wordmark">pack<span class="dot"></span><br/>math</div>
+        <div class="sub">Read-only multi-platform viewer dashboard · @pack.math</div>
+      </div>
+      <div class="status-line">
+        <div id="genAt">Loading snapshot…</div>
+        <div id="sched"><strong>Schedule:</strong> Daily 3:00 PM IST</div>
+      </div>
+    </div>
+    <nav class="ext-links" id="navLinks">
+      <a href="https://www.instagram.com/pack.math/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.youtube.com/@packmathindia" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.threads.com/@pack.math" target="_blank" rel="noopener">Threads</a>
+      <a href="https://www.facebook.com/profile.php?id=61598399033314" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://github.com/DrSamyy/pack-math-cloud/actions" target="_blank" rel="noopener">Cloud Runs (Private)</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<div class="kpi-band">
+  <div class="wrap" style="padding:0;">
+    <div class="kpis" id="kpis"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <h2>Platform Breakdown</h2>
+    <div class="plat-grid" id="platGrid"></div>
+  </section>
+
+  <section>
+    <h2>Top Posts by Views</h2>
+    <div class="bars" id="viewsChart"></div>
+  </section>
+
+  <section>
+    <h2>All Tracked Posts</h2>
+    <div class="tabs" id="platTabs">
+      <button class="tab active" data-plat="all">All</button>
+      <button class="tab" data-plat="instagram">Instagram</button>
+      <button class="tab" data-plat="youtube">YouTube</button>
+      <button class="tab" data-plat="threads">Threads</button>
+      <button class="tab" data-plat="facebook">Facebook</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Platform</th>
+            <th>Post</th>
+            <th>Published (UTC)</th>
+            <th class="num">Views</th>
+            <th class="num">Reach</th>
+            <th class="num">Likes</th>
+            <th class="num">Saves</th>
+            <th class="num">Shares</th>
+            <th class="num">Watch (min)</th>
+          </tr>
+        </thead>
+        <tbody id="postsBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Episode Ledger</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>EP</th>
+            <th>Brand / Topic</th>
+            <th>Category</th>
+            <th>Slot (IST)</th>
+            <th>Status</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody id="epBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section style="border-bottom:none;">
+    <h2>Active Learnings</h2>
+    <ul class="learn" id="learnList"></ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Service</a>
+    <span>Zero secrets stored here. Data contains only public Pack Math post metrics and episode metadata.</span>
+  </div>
+</footer>
+
+<script>
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (n) => Number(n || 0).toLocaleString('en-IN');
+
+let DATA = null;
+let FILTER = 'all';
+
+function renderPosts() {
+  const rows = (DATA.posts || []).filter((p) => FILTER === 'all' || p.platform === FILTER);
+  const body = document.getElementById('postsBody');
+  if (!rows.length) {
+    body.innerHTML = '<tr><td colspan="9" style="color:#8C7F73;">No tracked posts yet for this filter.</td></tr>';
+    return;
+  }
+  body.innerHTML = rows.map((p) => {
+    const title = p.url ? `<a class="link-u" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title);
+    const ts = p.timestamp ? esc(p.timestamp.replace('T', ' ').slice(0, 16)) : '—';
+    return `<tr>
+      <td><span class="bar-tag">${esc(p.platform)}</span></td>
+      <td>${title}</td>
+      <td style="white-space:nowrap;opacity:0.8;">${ts}</td>
+      <td class="num"><strong>${fmt(p.views)}</strong></td>
+      <td class="num">${fmt(p.reach)}</td>
+      <td class="num">${fmt(p.likes)}</td>
+      <td class="num">${fmt(p.saves)}</td>
+      <td class="num">${fmt(p.shares)}</td>
+      <td class="num">${p.watch_min ? p.watch_min.toFixed(1) : '—'}</td>
+    </tr>`;
+  }).join('');
+}
+
+async function init() {
+  const res = await fetch('data/dashboard.json?v=' + Date.now());
+  DATA = await res.json();
+  document.getElementById('genAt').innerHTML = `Last snapshot: <strong>${esc(DATA.generated_at_ist)}</strong>`;
+  document.getElementById('sched').innerHTML = `<strong>Schedule:</strong> ${esc(DATA.schedule_ist)}`;
+
+  const t = DATA.totals;
+  document.getElementById('kpis').innerHTML = [
+    ['Total Views', fmt(t.views), true],
+    ['IG Reach', fmt(t.reach), false],
+    ['Likes', fmt(t.likes), false],
+    ['Saves', fmt(t.saves), false],
+    ['Shares', fmt(t.shares), false],
+    ['Watch Time (min)', t.watch_min.toFixed(1), true],
+    ['Episodes', fmt(t.episodes_total), false],
+  ].map(([l, v, a]) => `<div class="kpi ${a ? 'accent' : ''}"><div class="kpi-l">${l}</div><div class="kpi-v">${v}</div></div>`).join('');
+
+  const plats = ['instagram', 'youtube', 'threads', 'facebook'];
+  document.getElementById('platGrid').innerHTML = plats.map((pl) => {
+    const d = (DATA.by_platform || {})[pl] || { posts: 0, views: 0, likes: 0, saves: 0, watch_min: 0 };
+    return `<div class="plat">
+      <div class="plat-name">${pl}</div>
+      <div class="plat-views">${fmt(d.views)}</div>
+      <div class="plat-meta">${d.posts} posts · ${fmt(d.likes)} likes · ${fmt(d.saves)} saves${d.watch_min ? ` · ${d.watch_min.toFixed(1)} min` : ''}</div>
+    </div>`;
+  }).join('');
+
+  const sorted = [...(DATA.posts || [])].sort((a, b) => b.views - a.views).slice(0, 8);
+  const maxV = Math.max(1, ...sorted.map((p) => p.views));
+  document.getElementById('viewsChart').innerHTML = sorted.map((p) => {
+    const pct = Math.max(2, (p.views / maxV) * 100);
+    return `<div class="bar-row">
+      <div class="bar-lbl"><span class="bar-tag">${esc(p.platform.slice(0, 2))}</span>${esc(p.title)}</div>
+      <div class="bar-track"><div class="bar-fill ${p.platform === 'instagram' ? '' : 'alt'}" style="width:${pct.toFixed(1)}%;"></div></div>
+      <div class="bar-val">${fmt(p.views)}</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('epBody').innerHTML = (DATA.episodes || []).map((e) => {
+    const cls = e.status === 'LIVE' ? 'b-live' : (e.status === 'SCHEDULED' ? 'b-sched' : 'b-dry');
+    const brand = e.url ? `<a class="link-u" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.brand)}</a>` : esc(e.brand);
+    return `<tr>
+      <td><strong>${esc(e.ep)}</strong></td>
+      <td>${brand}</td>
+      <td>${esc(e.category)}</td>
+      <td style="white-space:nowrap;">${esc(e.time_ist)}</td>
+      <td><span class="badge ${cls}">${esc(e.status)}</span></td>
+      <td style="opacity:0.85;">${esc(e.notes)}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('learnList').innerHTML = (DATA.learnings || []).map((l) => `<li>${esc(l)}</li>`).join('');
+
+  document.querySelectorAll('.tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      FILTER = btn.dataset.plat;
+      renderPosts();
+    });
+  });
+  renderPosts();
+}
+init().catch((err) => {
+  document.getElementById('genAt').textContent = 'Failed to load data/dashboard.json: ' + err.message;
+});
+</script>
+</body>
+</html>
