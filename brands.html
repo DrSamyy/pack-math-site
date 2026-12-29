@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pack Math (@pack.math) — Brand Partnerships & Media Kit</title>
+<style>
+  :root { --blk: #000000; --pet: #142E38; --org: #D63F06; --tau: #8C7F73; --wht: #F4F2F2; --line: rgba(244,242,242,0.14); --line-d: rgba(0,0,0,0.14); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--blk); color: var(--wht); font-family: 'Bahnschrift', 'Segoe UI', 'Liberation Sans', system-ui, sans-serif; font-variant-numeric: tabular-nums; line-height: 1.45; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header { background: var(--pet); border-bottom: 5px solid var(--org); padding: 52px 0 40px; }
+  .wordmark { font-size: 52px; font-weight: 800; letter-spacing: -0.04em; line-height: 0.88; }
+  .dot { display: inline-block; width: 12px; height: 12px; background: var(--org); border-radius: 50%; margin-left: 4px; }
+  .tagline { margin-top: 18px; font-size: 26px; font-weight: 700; max-width: 680px; line-height: 1.25; }
+  .tagline span { color: var(--org); }
+  .meta { margin-top: 14px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.78; }
+  .cta-row { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .btn { display: inline-block; padding: 14px 24px; font-size: 13px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; background: var(--org); color: var(--blk); }
+  .btn.ghost { background: transparent; color: var(--wht); border: 2px solid var(--wht); }
+
+  .kpi-band { background: var(--wht); color: var(--blk); }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .kpi { padding: 28px 22px; border-right: 1px solid var(--line-d); border-bottom: 1px solid var(--line-d); }
+  .kpi:last-child { border-right: none; }
+  .kpi-l { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tau); }
+  .kpi-v { font-size: 42px; font-weight: 800; letter-spacing: -0.03em; margin-top: 6px; line-height: 1; }
+  .kpi.accent .kpi-v { color: var(--org); }
+
+  section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 13px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--org); margin-bottom: 20px; }
+  .grid4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border: 1px solid var(--line); }
+  .cell { padding: 24px; background: #0a1418; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .cell h3 { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 8px; }
+  .cell p { font-size: 14px; opacity: 0.85; }
+  .chips { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blk); background: var(--wht); padding: 4px 8px; }
+
+  .offer-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); }
+  .offer { padding: 26px; background: #0a1418; border-right: 1px solid var(--line); }
+  .offer:last-child { border-right: none; }
+  .offer h3 { font-size: 18px; font-weight: 800; color: var(--org); margin-bottom: 8px; }
+  .offer p { font-size: 14px; opacity: 0.88; }
+
+  .meth { font-size: 16px; max-width: 780px; opacity: 0.92; }
+  .meth strong { color: var(--org); }
+  footer { padding: 36px 0 56px; font-size: 13px; color: var(--tau); }
+  footer a { color: var(--wht); text-decoration: underline; margin-right: 18px; }
+  @media (max-width: 760px) {
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .grid4, .offer-row { grid-template-columns: 1fr; }
+    .offer { border-right: none; border-bottom: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="wordmark">pack<span class="dot"></span><br/>math</div>
+    <p class="tagline">India's short-form <span>unit-price intelligence</span> channel across Instagram Reels, YouTube Shorts, Threads, and Facebook.</p>
+    <div class="meta" id="syncMeta">Loading live audience snapshot…</div>
+    <div class="cta-row">
+      <a class="btn" href="https://www.instagram.com/pack.math/" target="_blank" rel="noopener">DM @pack.math for Partnerships</a>
+      <a class="btn ghost" href="./">Live Performance Dashboard</a>
+    </div>
+  </div>
+</header>
+
+<div class="kpi-band">
+  <div class="wrap" style="padding:0;">
+    <div class="kpis" id="kpis"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <h2>4 Editorial Series Formats</h2>
+    <div class="grid4" id="seriesGrid"></div>
+  </section>
+
+  <section>
+    <h2>Brand Partnership Formats</h2>
+    <div class="offer-row">
+      <div class="offer">
+        <h3>Value-Pack Spotlight</h3>
+        <p>Full multi-platform Reel + Shorts + Threads breakdown highlighting your genuine best-value pack size or refill pouch across 5–6 Indian apps. Clearly disclosed as a sponsored check.</p>
+      </div>
+      <div class="offer">
+        <h3>Category Benchmark</h3>
+        <p>Side-by-side price-per-100 g/ml comparison in your category using live observed e-com and quick-com ranges, plus a saveable 5-row cheat sheet.</p>
+      </div>
+      <div class="offer">
+        <h3>Custom Price Study</h3>
+        <p>Private multi-city / multi-app pack-ladder audit built for FMCG brand managers, packaging launches, and D2C refill campaigns.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-bottom:none;">
+    <h2>Editorial Standards & Integrity</h2>
+    <p class="meth">Every Pack Math comparison shows <strong>observed price ranges</strong> across real Indian e-commerce and quick-commerce apps (Blinkit, Zepto, BigBasket, Swiggy Instamart, Flipkart, Nykaa, Tata 1mg, Apollo Pharmacy) with city/pincode variance disclosed. No fabricated fixed MRPs, no deceptive edits, and every sponsored partnership carries transparent disclosure. Top recent Reels reach up to <strong id="topReplay">—</strong> replays per viewer.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="./">Live Dashboard</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms</a>
+    <a href="https://www.youtube.com/@packmathindia" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.threads.com/@pack.math" target="_blank" rel="noopener">Threads</a>
+    <span>Inquiries: DM @pack.math on Instagram</span>
+  </div>
+</footer>
+
+<script>
+const fmt = (n) => Number(n || 0).toLocaleString('en-IN');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+fetch('data/dashboard.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
+  const t = d.totals || {};
+  const ig = d.ig_summary || {};
+  const topR = Math.max(0, ...(d.instagram_ranked_by_vph || []).map((x) => x.replay_ratio || 0));
+  document.getElementById('syncMeta').textContent = `4 active platforms · Updated ${d.generated_at_ist}`;
+  document.getElementById('kpis').innerHTML = [
+    ['Total Views', fmt(t.views), true],
+    ['IG Reach', fmt(t.reach), false],
+    ['Avg Replay Ratio', (ig.avg_replay_ratio || 0).toFixed(2) + '×', true],
+    ['Watch Time (min)', (t.watch_min || 0).toFixed(1), false],
+  ].map(([l, v, a]) => `<div class="kpi ${a ? 'accent' : ''}"><div class="kpi-l">${l}</div><div class="kpi-v">${v}</div></div>`).join('');
+  if (topR) document.getElementById('topReplay').textContent = topR.toFixed(2) + '×';
+
+  const sm = d.series_matrix || {};
+  const keys = Object.keys(sm);
+  if (keys.length) {
+    document.getElementById('seriesGrid').innerHTML = keys.map((k) => {
+      const s = sm[k];
+      const chips = (s.subtypes || []).map((st) => `<span class="chip">${esc(st.id.replace(/_/g, ' '))}</span>`).join('');
+      return `<div class="cell"><h3>${esc(s.label)}</h3><p>${esc((s.subtypes || []).map((st) => st.desc).join(' · '))}</p><div class="chips">${chips}</div></div>`;
+    }).join('');
+  }
+});
+</script>
+</body>
+</html>
