@@ -8,7 +8,7 @@
     "threads": "https://www.threads.com/@pack.math",
     "youtube": "https://www.youtube.com/@packmathindia",
     "facebook": "https://www.facebook.com/profile.php?id=61598399033314",
-    "actions": "https://github.com/DrSamyy/pack-math-cloud/actions"
+    "media_kit": "https://drsamyy.github.io/pack-math-site/brands.html"
   },
   "totals": {
     "views": 3215,
@@ -61,6 +61,157 @@
       "saves": 0,
       "shares": 0,
       "watch_min": 0.0
+    }
+  },
+  "ig_summary": {
+    "avg_replay_ratio": 1.47,
+    "like_rate_pct": 1.62,
+    "save_rate_pct": 0.28,
+    "comment_rate_pct": 0.05,
+    "avg_sec_per_viewer": 13.4
+  },
+  "instagram_ranked_by_vph": [
+    {
+      "title": "Same ~100 ml face wash, almost 2.8× price gap ac",
+      "published_utc": "2026-12-29 14:30",
+      "age_hours": 5.0,
+      "age_bucket": "0-6h",
+      "views": 1060,
+      "views_per_hour": 212.0,
+      "reach": 372,
+      "replay_ratio": 2.85,
+      "like_rate_pct": 2.42,
+      "comment_rate_pct": 0.0,
+      "save_rate_pct": 0.54,
+      "avg_sec_per_viewer": 12.3
+    },
+    {
+      "title": "Nescafé Classic price per 100 g check — is the ₹",
+      "published_utc": "2026-12-28 00:45",
+      "age_hours": 42.7,
+      "age_bucket": "24-72h",
+      "views": 1651,
+      "views_per_hour": 38.7,
+      "reach": 1395,
+      "replay_ratio": 1.18,
+      "like_rate_pct": 1.36,
+      "comment_rate_pct": 0.0,
+      "save_rate_pct": 0.22,
+      "avg_sec_per_viewer": 15.0
+    },
+    {
+      "title": "Dove Intense Repair Shampoo price per 100 ml che",
+      "published_utc": "2026-12-28 12:45",
+      "age_hours": 30.7,
+      "age_bucket": "24-72h",
+      "views": 269,
+      "views_per_hour": 8.8,
+      "reach": 228,
+      "replay_ratio": 1.18,
+      "like_rate_pct": 1.32,
+      "comment_rate_pct": 0.0,
+      "save_rate_pct": 0.0,
+      "avg_sec_per_viewer": 9.6
+    },
+    {
+      "title": "Clinic Plus shampoo price per 100 ml — ₹1 sachet",
+      "published_utc": "2026-12-27 13:09",
+      "age_hours": 54.3,
+      "age_bucket": "24-72h",
+      "views": 197,
+      "views_per_hour": 3.6,
+      "reach": 170,
+      "replay_ratio": 1.16,
+      "like_rate_pct": 2.35,
+      "comment_rate_pct": 0.59,
+      "save_rate_pct": 0.59,
+      "avg_sec_per_viewer": 8.0
+    }
+  ],
+  "series_matrix": {
+    "pack_trap": {
+      "label": "Pack Trap",
+      "subtypes": [
+        {
+          "id": "size_ladder",
+          "desc": "Same brand, same variant, small to jumbo (e.g., Dettol 60 ml vs 1 L)"
+        },
+        {
+          "id": "variant_gap",
+          "desc": "Same brand, different variants at same size (e.g., Garnier AcnoFight vs Charcoal vs Oil Clear vs Vit C)"
+        },
+        {
+          "id": "sachet_vs_jar",
+          "desc": "Micro sachet (Rs 1-5) vs full jar/bottle (e.g., Nescafe Rs 2 vs 180 g)"
+        },
+        {
+          "id": "multipack_myth",
+          "desc": "Single pack vs 4-pack / 6-pack / 12-pack (e.g., Maggi single vs multi-packs)"
+        }
+      ]
+    },
+    "rs100_challenge": {
+      "label": "Rs 100 Challenge",
+      "subtypes": [
+        {
+          "id": "grams_for_100",
+          "desc": "Cross-brand: how many g/ml Rs 100 actually buys in one category"
+        },
+        {
+          "id": "uses_for_100",
+          "desc": "Cost per wash / cup / brush / serving across brands"
+        },
+        {
+          "id": "budget_vs_premium",
+          "desc": "Mass staple vs D2C/premium brand side-by-side (e.g., Himalaya vs Cetaphil)"
+        },
+        {
+          "id": "store_vs_brand",
+          "desc": "Supermarket private label (bb Royal / Fresh) vs national leader"
+        }
+      ]
+    },
+    "refill_lie": {
+      "label": "Refill Pouch Lie",
+      "subtypes": [
+        {
+          "id": "pouch_vs_bottle",
+          "desc": "Refill pouch vs rigid bottle/pump (handwash, floor cleaner, shampoo)"
+        },
+        {
+          "id": "jar_vs_pouch",
+          "desc": "Coffee / detergent / oil refill pouch vs jar or tin"
+        },
+        {
+          "id": "liquid_vs_powder",
+          "desc": "Liquid detergent/soap vs powder/bar normalized per wash"
+        },
+        {
+          "id": "concentrate_vs_rtd",
+          "desc": "Concentrate/squash/syrup vs ready-to-drink"
+        }
+      ]
+    },
+    "combo_audit": {
+      "label": "Fake Combo Audit",
+      "subtypes": [
+        {
+          "id": "bogo_vs_single",
+          "desc": "Buy 1 Get 1 / Buy 2 Get 1 listing vs real single-pack unit price"
+        },
+        {
+          "id": "family_pack_trap",
+          "desc": "Super Saver / jumbo combo box vs buying 2 smaller packs"
+        },
+        {
+          "id": "ecom_vs_qcom",
+          "desc": "Amazon/Flipkart bulk listing vs Blinkit/Zepto/BigBasket quick-com price"
+        },
+        {
+          "id": "gift_assorted",
+          "desc": "Festive/assorted pack vs buying items individually"
+        }
+      ]
     }
   },
   "episodes": [
