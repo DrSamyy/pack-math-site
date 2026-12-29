@@ -54,7 +54,8 @@
   h2 { font-size: 14px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--org); margin-bottom: 18px; }
 
   /* Platform summary strip */
-  .plat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; border: 1px solid var(--line); }
+  .plat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--line); }
+  @media (max-width: 760px) { .plat-grid { grid-template-columns: repeat(2, 1fr); } }
   .plat { padding: 22px; background: #0a1418; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .plat-name { font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tau); }
   .plat-views { font-size: 36px; font-weight: 800; margin-top: 6px; letter-spacing: -0.03em; }
@@ -276,12 +277,13 @@ async function init() {
     </div>`;
   }).join('');
 
+  const TAG = { instagram: 'IG', youtube: 'YT', threads: 'TH', facebook: 'FB' };
   const sorted = [...(DATA.posts || [])].sort((a, b) => b.views - a.views).slice(0, 8);
   const maxV = Math.max(1, ...sorted.map((p) => p.views));
   document.getElementById('viewsChart').innerHTML = sorted.map((p) => {
     const pct = Math.max(2, (p.views / maxV) * 100);
     return `<div class="bar-row">
-      <div class="bar-lbl"><span class="bar-tag">${esc(p.platform.slice(0, 2))}</span>${esc(p.title)}</div>
+      <div class="bar-lbl"><span class="bar-tag">${TAG[p.platform] || esc(p.platform.slice(0, 2))}</span>${esc(p.title)}</div>
       <div class="bar-track"><div class="bar-fill ${p.platform === 'instagram' ? '' : 'alt'}" style="width:${pct.toFixed(1)}%;"></div></div>
       <div class="bar-val">${fmt(p.views)}</div>
     </div>`;
